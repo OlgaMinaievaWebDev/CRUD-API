@@ -3,7 +3,7 @@ export type Product = {
   name: string;
   description: string;
   price: number;
-  category: 'electronics' | 'books' | 'clothing';
+  category: string;
   inStock: boolean;
 };
 
@@ -11,6 +11,6 @@ export type CreateProductInput = {
   name: string;
   description: string;
   price: number;
-  category: 'electronics' | 'books' | 'clothing';
+  category: string;
   inStock: boolean;
 };
