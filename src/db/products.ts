@@ -55,3 +55,7 @@ export function deleteProduct(id: string): boolean {
   products.splice(index, 1);
   return true;
 }
+
+export function clearProducts(): void {
+  products.length = 0;
+}
