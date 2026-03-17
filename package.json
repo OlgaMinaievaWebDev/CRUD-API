@@ -1,8 +1,13 @@
 {
+  "name": "crud-api",
+  "version": "1.0.0",
+  "private": true,
   "scripts": {
     "start:dev": "nodemon --watch src --ext ts --exec tsx src/server.ts",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "test": "jest",
+    "test:coverage": "jest --coverage"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
