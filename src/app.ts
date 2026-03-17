@@ -1,5 +1,5 @@
 import Fastify from 'fastify';
-import { createProduct, getAllProducts } from './db/products';
+import { createProduct, getAllProducts, getProductById } from './db/products';
 import { CreateProductInput } from './models/product';
 
 // create Fastify instance
@@ -13,6 +13,13 @@ app.get('/', async () => {
 // GET all products
 app.get('/api/products', async () => {
   return getAllProducts();
+});
+
+app.get('/api/products/:productId', async (request, reply) => {
+  const {productId} = request.params as {productId:string}
+  const product = getProductById(productId);
+  if (!product) return reply.code(404).send({ message: 'Product not found' });
+  return reply.send(product);
 });
 
 app.post('/api/products', async (request, reply) => {
