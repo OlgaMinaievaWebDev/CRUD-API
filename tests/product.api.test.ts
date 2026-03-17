@@ -98,4 +98,42 @@ describe('Product API', () => {
 
     expect(getAfterDelete.statusCode).toBe(404);
   });
+
+  it('PUT /api/products/:id should update product', async () => {
+    const createResponse = await app.inject({
+      method: 'POST',
+      url: '/api/products',
+      payload: {
+        name: 'Laptop',
+        description: 'Gaming laptop',
+        price: 1200,
+        category: 'electronics',
+        inStock: true,
+      },
+    });
+
+    const created = JSON.parse(createResponse.body);
+    const id = created.id;
+
+    const updateResponse = await app.inject({
+      method: 'PUT',
+      url: `/api/products/${id}`,
+      payload: {
+        name: 'Updated Laptop',
+        description: 'Updated description',
+        price: 1500,
+        category: 'electronics',
+        inStock: false,
+      },
+    });
+
+    const updated = JSON.parse(updateResponse.body);
+
+    expect(updateResponse.statusCode).toBe(200);
+
+    expect(updated.id).toBe(id);
+    expect(updated.name).toBe('Updated Laptop');
+    expect(updated.price).toBe(1500);
+    expect(updated.description).toBe('Updated description');
+  });
 });
