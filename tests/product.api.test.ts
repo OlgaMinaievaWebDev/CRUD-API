@@ -136,4 +136,15 @@ describe('Product API', () => {
     expect(updated.price).toBe(1500);
     expect(updated.description).toBe('Updated description');
   });
+
+  it('GET /api/products/:id should return 400 for invalid UUID', async () => {
+    const response = await app.inject({
+      method: 'GET',
+      url: '/api/products/123',
+    });
+
+    expect(response.statusCode).toBe(400);
+    const body = JSON.parse(response.body);
+    expect(body.message).toBe('Invalid productId');
+  });
 });
